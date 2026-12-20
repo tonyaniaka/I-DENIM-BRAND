@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover premium denim fashion at I DENIM BRAND. Denim. Elegance. Confidence.">
+    <meta name="theme-color" content="#101820">
+
+    <title>I DENIM BRAND | Denim. Elegance. Confidence.</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+        ELEVATE YOUR STYLE WITH I DENIM BRAND
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            I DENIM <span>BRAND.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#stock">Shop</a>
+            <a href="#about">About Us</a>
+            <a href="admin.html" class="admin-link">ADMIN</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="icon-btn"
+                onclick="toggleSearch()"
+                aria-label="Search">
+                ⌕
+            </button>
+
+            <button class="cart-btn" onclick="openCart()">
+                Bag (<span id="cart-count">0</span>)
+            </button>
+
+            <button class="menu-btn"
+                onclick="toggleMenu()"
+                aria-label="Open menu">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-area" id="search-area">
+
+        <input
+            type="search"
+            id="search-input"
+            placeholder="Search your favourite jeans..."
+            oninput="searchProducts(this.value)"
+        >
+
+    </div>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    THE DENIM COLLECTION
+                </p>
+
+                <h1>
+                    Denim.<br>
+                    Elegance.<br>
+                    <span>Confidence.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover denim that defines your style.
+                    Carefully selected pieces for those who appreciate timeless fashion.
+                </p>
+
+                <a href="#stock" class="primary-btn">
+                    EXPLORE COLLECTION ↗
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="./WhatsApp Image 2026-12-16 at 7.10.27 AM.jpeg"
+                    alt="I Denim Brand luxury denim collection"
+                    onerror="this.style.display='none';this.parentElement.classList.add('image-missing')"
+                >
+
+                <span class="hero-image-label">
+                    THE ART OF DENIM — 001
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- COLLECTIONS -->
+        <section class="collections section-padding" id="collections">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        DISCOVER YOUR STYLE
+                    </p>
+
+                    <h2>Our Collections</h2>
+                </div>
+
+                <p>
+                    Find the perfect fit for every moment.
+                </p>
+
+            </div>
+
+            <div class="collection-grid">
+
+                <a
+                    href="#stock"
+                    class="collection-card"
+                    onclick="filterCategory('Women')"
+                >
+
+                    <img
+                        src="./women.jpeg"
+                        alt="Women's denim"
+                    >
+
+                    <div class="collection-overlay">
+
+                        <p>EXPLORE THE COLLECTION</p>
+                        <h3>Women</h3>
+
+                    </div>
+
+                </a>
+
+                <a
+                    href="#stock"
+                    class="collection-card"
+                    onclick="filterCategory('Men')"
+                >
+
+                    <img
+                        src="./men.jpeg"
+                        alt="Men's denim"
+                    >
+
+                    <div class="collection-overlay">
+
+                        <p>EXPLORE THE COLLECTION</p>
+                        <h3>Men</h3>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- SHOP -->
+        <section class="stock-section section-padding" id="stock">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        THE DENIM EDIT
+                    </p>
+
+                    <h2>Our Stock</h2>
+                </div>
+
+                <p>
+                    Explore our carefully selected denim pieces.
+                </p>
+
+            </div>
+
+            <!-- SHOP CONTROLS -->
+            <div class="shop-controls">
+
+                <div class="filters">
+
+                    <button
+                        class="filter-btn active"
+                        onclick="filterCategory('All')"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        onclick="filterCategory('Women')"
+                    >
+                        Women
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        onclick="filterCategory('Men')"
+                    >
+                        Men
+                    </button>
+
+                </div>
+
+                <select
+                    id="sort-products"
+                    onchange="sortProducts(this.value)"
+                >
+
+                    <option value="default">Sort by: Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+
+                </select>
+
+            </div>
+
+            <!-- PRODUCTS -->
+            <div
+                class="product-grid"
+                id="product-grid"
+            ></div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section class="brand-message" id="about">
+
+            <p class="eyebrow">
+                OUR PHILOSOPHY
+            </p>
+
+            <h2>
+                More Than Denim.<br>
+                <span>A Statement.</span>
+            </h2>
+
+            <p>
+                At I DENIM BRAND, we believe denim is more than clothing.
+                It is confidence, individuality and timeless elegance.
+                Every piece is selected to help you express your style.
+            </p>
+
+            <a href="#stock" class="text-link">
+                DISCOVER OUR STOCK ↗
+            </a>
+
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="newsletter">
+
+            <p class="eyebrow">
+                STAY IN STYLE
+            </p>
+
+            <h2>Join Our World.</h2>
+
+            <p>
+                Get updates on new arrivals and exclusive collections.
+            </p>
+
+            <form onsubmit="subscribeNewsletter(event)">
+
+                <input
+                    type="email"
+                    id="newsletter-email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <button type="submit">
+                    SUBSCRIBE ↗
+                </button>
+
+            </form>
+
+            <p id="newsletter-message"></p>
+
+        </section>
+
+    </main>
+
+<footer class="site-footer" id="footer">
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <a href="#home" class="footer-logo">I DENIM <span>BRAND.</span></a>
+            <p class="footer-tagline">DENIM. ELEGANCE. CONFIDENCE.</p>
+            <p>
+                Discover premium denim designed for people
+                who express confidence through their style.
+                Find your perfect fit with I DENIM BRAND.
+            </p>
+
+            <div class="footer-socials">
+                <a href="https://wa.me/2347063640499" target="_blank" aria-label="WhatsApp">WA</a>
+                <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">IG</a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h3>Explore</h3>
+            <a href="#home">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#stock">Shop All Jeans</a>
+            <a href="#about">About Us</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Customer Care</h3>
+            <a href="https://wa.me/2347063640499" target="_blank">Contact Us</a>
+            <a href="https://wa.me/2347063640499" target="_blank">Delivery Enquiries</a>
+            <a href="https://wa.me/2347063640499" target="_blank">Order Support</a>
+            <a href="https://wa.me/2347063640499" target="_blank">Size Assistance</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Get In Touch</h3>
+            <p>Have a question or need help with an order?</p>
+            <a class="footer-phone" href="tel:+2347063640499">
+                +234 706 364 0499
+            </a>
+            <a class="footer-contact-btn" href="https://wa.me/2347063640499" target="_blank">
+                CHAT WITH US ↗
+            </a>
+            <p class="footer-hours">We're happy to help with your enquiries.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-benefits">
+        <div>
+            <strong>PREMIUM DENIM</strong>
+            <span>Quality pieces, timeless style.</span>
+        </div>
+        <div>
+            <strong>SECURE CHECKOUT</strong>
+            <span>Paystack-powered payments.</span>
+        </div>
+        <div>
+            <strong>PERSONAL SUPPORT</strong>
+            <span>We're here to assist you.</span>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 I DENIM BRAND. All rights reserved.</p>
+         <p>
+  
+    <a href="https://wa.me/2348070408211" target="_blank" rel="noopener noreferrer" style="font-size: 17px;">
+         Designed & Developed by Tony ↗
+    </a>
+</p>
+    </div>
+   
+</footer>
+
+
+    <!-- FLOATING WHATSAPP SUPPORT -->
+    <a
+        href="https://wa.me/2347063640499?text=Hello%20I%20DENIM%20BRAND%2C%20I%20need%20customer%20support."
+        class="floating-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with I DENIM BRAND customer support"
+        title="Chat with us"
+    >
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Need help? Chat with us</span>
+    </a>
+
+    <!-- PRODUCT DETAILS MODAL -->
+    <div class="modal" id="product-modal">
+
+        <div class="modal-content product-modal-content">
+
+            <button
+                class="close-btn"
+                onclick="closeProduct()"
+            >
+                ×
+            </button>
+
+            <div
+                class="product-detail"
+                id="product-detail"
+            ></div>
+
+        </div>
+
+    </div>
+
+    <!-- CART MODAL -->
+    <div class="modal" id="cart-modal">
+
+        <div class="modal-content cart-content">
+
+            <button
+                class="close-btn"
+                onclick="closeCart()"
+            >
+                ×
+            </button>
+
+            <h2>Your Shopping Bag</h2>
+
+            <div id="cart-items"></div>
+
+            <div class="cart-total">
+                Total:
+                <strong id="cart-total">₦0</strong>
+            </div>
+
+            <button
+                class="primary-btn checkout-btn"
+                onclick="checkout()"
+            >
+                PROCEED TO CHECKOUT
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
